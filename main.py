@@ -123,6 +123,7 @@ def search_transaction():
             return
         for i in transactions:
             if key==i['id']:
+                print("-------------------")
                 print("Transaction Found")
                 print(f"ID = {i['id']}")
                 print(f"Type = {i['type']}")
@@ -153,7 +154,7 @@ def update_transaction():
     else:
         print("Transaction not found")
         return
-    value=input("Enter 'A' to update amount or 'C' to update category")
+    value=input("Enter 'A' to update amount or 'C' to update category = ")
     
     if value=='a' or value=='A':
        try:
