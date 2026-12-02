@@ -1,5 +1,6 @@
 transactions = []  
 next_id=1
+# Function To Display Menu 
 def main():
     choice=0
     while choice!=10:
@@ -42,6 +43,7 @@ def main():
         elif choice==9:
             available_balance()
             
+# Function To Add Income
 def add_income():
     global next_id 
     try:
@@ -58,7 +60,6 @@ def add_income():
     if not category.strip():
         print("Category cannot be empty")
         return
-
     transaction = {
         "id": next_id,
         "type": "Income",
@@ -70,6 +71,7 @@ def add_income():
     next_id+=1
     print("Income added successfully!")
 
+# Function To Add Expense 
 def add_expense():
     global next_id
     try:
@@ -94,6 +96,7 @@ def add_expense():
     next_id+=1
     print("Expense added successfully!")
 
+# Fuction To All View Transactions
 def view_transactions():
     if not transactions:
         print("No transactions found!")
@@ -106,6 +109,8 @@ def view_transactions():
             print(f"Amount = {i['amount']}")
             print(f"category = {i['category']}")
             
+
+# Fuction To Search Specific Transaction
 def search_transaction():
     if not transactions:
         print("No transactions found!")
@@ -126,7 +131,8 @@ def search_transaction():
                 break
         else:
             print("Transaction not found")
-                    
+  
+# Fuction To Update Specific Transaction                  
 def update_transaction():
     if not transactions:
         print("Empty Transactions")
@@ -170,6 +176,7 @@ def update_transaction():
     else:
         print("Invalid Choice")
 
+# Fuction To Delete a Transaction
 def delete_transaction():
     if not transactions:
         print("Empty Transactions")
@@ -192,6 +199,7 @@ def delete_transaction():
     else:
         print("Transaction not Found")
      
+# Fuction To  Caluculate Total Income 
 def total_income():
     total=0
     for i in transactions:
@@ -199,6 +207,7 @@ def total_income():
             total+=i['amount']
     print(f"Total Income = {total}")
 
+# Fuction To  Caluculate Total Expense
 def total_expense():
     total=0
     for i in transactions:
@@ -206,6 +215,8 @@ def total_expense():
             total+=i['amount']
     print(f"Total Expense = {total}")
     
+    
+# Fuction To  Caluculate Balance Amount
 def available_balance():
     balance=0
     ti=0
@@ -218,6 +229,8 @@ def available_balance():
     balance=ti-e
     print(f"Balance Amount = {balance}")
 
+
+# Fuction To Save Data
 def save_transactions():
     with open("transactions.txt","w")as file:
         for i in transactions:
@@ -226,6 +239,8 @@ def save_transactions():
 transactions = []
 next_id = 1
 
+
+# Fuction To Load Previous Data in to List
 def load_transactions():
     global next_id
     try:
